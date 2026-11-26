@@ -21,7 +21,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .calms21 import IMAGE_SIZE, KEYPOINTS, MICE
+from etholive.calms21 import IMAGE_SIZE, KEYPOINTS, MICE
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG_ENV = "LIVE_TRACKER_POSE_MODEL"
@@ -54,7 +54,11 @@ def config_path(root=None, env=None):
 
 
 def check_output(found):
-    """The keypoint table, checked and cleaned, or None when no mouse was found. Raises PoseModelError if it does not fit."""
+    """The keypoint table, checked and cleaned, or None when no animal was found. Raises PoseModelError if it does not fit.
+
+    Mouse points (the CalMS21 names, in the 1024 x 570 frame) are checked as before. Points named like another EthoLive
+    animal pack (species.py, e.g. the fly's head / thorax / abdomen / wing tips) are checked against that pack; they are
+    in the pixels of their own picture, so only negative coordinates are refused."""
     if found is None or len(found) == 0:
         return None
     df = pd.DataFrame(found)
@@ -62,6 +66,9 @@ def check_output(found):
     if missing:
         raise PoseModelError(f"the pose model answer lacks the columns {missing}")
     df = df[list(COLUMNS)].copy()
+    pack = _pack_of(set(df["keypoint"]))
+    if pack is not None:
+        return _check_pack(df, pack)
     if not set(df["mouse"]) <= set(MICE):
         raise PoseModelError(f"mouse must be one of {list(MICE)}")
     if not set(df["keypoint"]) <= set(KEYPOINTS):
@@ -85,7 +92,7 @@ def _read_settings(root=None, env=None):
     path = config_path(root, env)
     if not path.is_file():
         return None, (f"There is no pose model. A camera needs one to turn each picture into mouse keypoints. "
-                      f"Put its settings in {path.name} (see docs/pose_model.md).")
+                      f"Put its settings in {path.name} (see docs/pose_model.md in the EthoLive repository).")
     try:
         settings = json.loads(path.read_text(encoding="utf-8"))
         backend = settings["backend"]
@@ -102,7 +109,7 @@ def check(root=None, env=None):
     settings, reason = _read_settings(root, env)
     if settings is None:
         return False, reason
-    for key in ("weights", "poses"):                          # the files the backend will need, if the settings name them
+    for key in ("weights", "poses", "file"):                  # the files the backend will need, if the settings name them
         if settings.get(key):
             named = Path(settings[key])
             if not (named if named.is_absolute() else Path(root or ROOT) / named).exists():
@@ -125,11 +132,46 @@ def load(root=None, env=None):
     return (lambda image: check_output(function(image))), None
 
 
+def _pack_of(names):
+    """The non-mouse animal pack whose keypoint names these are, or None (mouse, or unknown names)."""
+    if names <= set(KEYPOINTS):
+        return None
+    from etholive import species
+    return next((s for s in species.SPECIES.values() if s.name != "mouse" and names <= set(s.keypoints)), None)
+
+
+def _check_pack(df, pack):
+    if not set(df["mouse"]) <= set(pack.animals):
+        raise PoseModelError(f"animal must be one of {list(pack.animals)} for the {pack.name} pack")
+    if df.duplicated(["mouse", "keypoint"]).any():
+        raise PoseModelError("a keypoint of an animal is given twice")
+    for col in ("x", "y", "score"):
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+    if ((df["score"] < 0) | (df["score"] > 1)).any():
+        raise PoseModelError("score must be between 0 and 1")
+    if ((df["x"] < 0) | (df["y"] < 0)).any():
+        raise PoseModelError("coordinates must not be negative")
+    return df
+
+
 def _register_builtin_backends():
     """The backends that ship with the program (their heavy imports happen only when one is loaded)."""
-    from . import pose_backends
+    from etholive import pose_backends
     register_backend("yolo", pose_backends.yolo_factory)
     register_backend("stub", pose_backends.stub_factory)
+    register_backend("mousescope", _mousescope_factory)
+    register_backend("scope", _scope_factory)          # LiveScope 0.2 files
+    register_backend("etholive", _scope_factory)          # EthoLive (etholive.py): models/etholive/<animal>.pt
+
+
+def _mousescope_factory(settings, root):
+    from etholive import mousescope                                  # imports torch: only when this backend is loaded
+    return mousescope.pose_factory(settings, root)
+
+
+def _scope_factory(settings, root):
+    from etholive import scope_model                                 # imports torch: only when this backend is loaded
+    return scope_model.pose_factory(settings, root)
 
 
 _register_builtin_backends()

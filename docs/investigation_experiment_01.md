@@ -161,10 +161,10 @@ with `--check-doc` (§8).
 - Code (sha256 of the exact files used; git HEAD is recorded in the JSON output):
   - `scripts/investigation_feasibility.py` sha256 `78f355ff2afaaa39cc936795529e54f0bac4dd7e972f6c1a512dbc88cb056220`
   - `src/live_tracker/investigation_data.py` sha256 `461b0df5a34917c60335ff0c26d799df3f092433cc84230b6a1b8f7947c0370a`
-  - `src/live_tracker/calms21.py` sha256 `158c30cdf51eec6556dbe3853757e23fa16e14c8f665b4605e9f12d90673fa46`
-  - `src/live_tracker/quality.py` sha256 `338e653a427f806a4e85bd26962fa723bcf66f467163271a1e7a16515305804f`
-  - `src/live_tracker/features.py` sha256 `2fdc3d9c193fc67a4d0f43fab4c3bb769ec52af7643ff94d1802fc0095f5e3b1`
-  - `src/live_tracker/filters.py` sha256 `2375c2b67b0fe6061df1498d670557bc118bb55d34b99abd38a730aef96de583`
+  - `etholive/calms21.py (EthoLive)` sha256 `158c30cdf51eec6556dbe3853757e23fa16e14c8f665b4605e9f12d90673fa46`
+  - `etholive/quality.py (EthoLive)` sha256 `338e653a427f806a4e85bd26962fa723bcf66f467163271a1e7a16515305804f`
+  - `etholive/features.py (EthoLive)` sha256 `2fdc3d9c193fc67a4d0f43fab4c3bb769ec52af7643ff94d1802fc0095f5e3b1`
+  - `etholive/filters.py (EthoLive)` sha256 `2375c2b67b0fe6061df1498d670557bc118bb55d34b99abd38a730aef96de583`
 
 - Settings: FPS 30; torso neck, left_hip, right_hip; min_score 0.15; jump detection off; interpolation not used; FeatureParams default (smooth one_euro, {'min_cutoff': 1.0, 'beta': 0.0}, max_step_s 0.1); history H ∈ [1, 15] (primary 1)
 

@@ -46,10 +46,10 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from live_tracker.calms21 import IMAGE_SIZE, TORSO_KEYPOINTS, check_manifest, load_calms21  # noqa: E402
-from live_tracker.features import FeatureParams, compute_features  # noqa: E402
+from etholive.calms21 import IMAGE_SIZE, TORSO_KEYPOINTS, check_manifest, load_calms21  # noqa: E402
+from etholive.features import FeatureParams, compute_features  # noqa: E402
 from live_tracker.formats import wide_to_long  # noqa: E402
-from live_tracker.quality import SUGGESTED_MIN_SCORE  # noqa: E402
+from etholive.quality import SUGGESTED_MIN_SCORE  # noqa: E402
 
 KEY_COLS = ("session", "frame", "time_s", "tracking_ok")
 THRESHOLD_FIELDS = ("max_step_s", "window_s", "heading_min_speed_px_s", "idle_speed_px_s",

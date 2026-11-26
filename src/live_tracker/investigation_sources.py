@@ -66,7 +66,7 @@ import numpy as np
 from . import event_log
 from . import investigation_contracts as ic
 from . import score_drops
-from .calms21 import FPS
+from etholive.calms21 import FPS
 from .investigation_events import (EventQuery, SourceUnavailable, _method, behavior_runs, coverage_metadata,
                                    merge_runs)
 

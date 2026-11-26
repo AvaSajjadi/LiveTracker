@@ -229,7 +229,7 @@ def test_no_frames_at_all_is_no_data(tmp_path):
 # ---- pose source with live scoring ----
 
 def test_a_pose_source_is_scored_live_and_reaches_the_monitor(tmp_path):
-    from live_tracker.live_scoring import LiveScorer
+    from etholive.live_scoring import LiveScorer
     model, cols = tiny_model(features_of(make_poses(300, seed=3)))
     poses = make_poses(150, seed=4)
     src = rsrc.KeypointFileSource(poses, SESSION)
@@ -409,7 +409,7 @@ def test_a_model_trained_with_another_scikit_learn_is_refused_with_the_fix(tmp_p
         mr.build_scorer(cfg, pose_source(), root=tmp_path)
     text = str(err.value)
     assert "trained with scikit-learn 0.0.1" in text and "does not load across versions" in text
-    assert "live_tracker.classify train --name model_x" in text
+    assert "etholive.classify train --name model_x" in text
 
 
 def test_a_model_file_that_cannot_be_loaded_is_explained_not_a_raw_error(tmp_path):

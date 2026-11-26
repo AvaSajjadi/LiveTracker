@@ -28,7 +28,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .calms21 import FPS, KEYPOINTS, MICE, check_manifest
+from etholive.calms21 import FPS, KEYPOINTS, MICE, check_manifest
 
 ROOT = Path(__file__).resolve().parents[2]
 MAX_FILL = 3                        # a gap of up to this many missing frame numbers is filled with repeats; a longer one stays a gap
@@ -210,6 +210,7 @@ class CameraSource:
             raise NoPoseModelError("the pose model must be a callable that takes an image")
         self.capture, self.pose_estimator, self.reopen = capture, pose_estimator, reopen
         self.session, self.fps, self.now_fn, self.description = session, float(fps), now_fn, description
+        self.picture_size = None                              # (width, height) of the last picture
         self._t0 = None
         self._last = -1
         self._previous = None
@@ -238,6 +239,8 @@ class CameraSource:
             return self._pending.pop(0)
         while True:
             image, t = self._next_picture()
+            if hasattr(image, "shape"):
+                self.picture_size = (image.shape[1], image.shape[0])
             if self._t0 is None:
                 self._t0 = t
             frame = int(round((t - self._t0) * self.fps))     # the frame number is the clock's slot, so it never drifts
@@ -384,7 +387,7 @@ def make_source(spec, root=ROOT):
             raise SourceRefusedError(f"session {session!r} is not in the train or validation split")
         path = path if path.is_absolute() else root / path
         if kind == "keypoints":
-            from .calms21 import load_calms21
+            from etholive.calms21 import load_calms21
             poses, _ = load_calms21(path, sessions=[session])
         else:                                   # one session saved by scripts/prepare_demo_session.py: starts at once
             poses = pd.read_parquet(path)
@@ -416,12 +419,12 @@ def make_source(spec, root=ROOT):
             if estimator is None:
                 raise NoPoseModelError(reason)
         if spec.get("screen") is not None:      # the camera films a screen: stretch the video part to the CalMS21 frame first
-            from .screen_map import ScreenError, check_corners, with_screen
+            from .screen_map import FRAME, ScreenError, check_corners, with_screen
             try:
                 if spec.get("preview"):
                     check_corners(spec["screen"])
                 else:
-                    estimator = with_screen(estimator, spec["screen"])
+                    estimator = with_screen(estimator, spec["screen"], FRAME[spec.get("animal", "mouse")])
             except ScreenError as exc:
                 raise SourceRefusedError(f"the screen corners cannot be used: {exc}") from exc
         if spec.get("preview"):                 # also save the newest drawn picture for the page (it does the screen stretch itself)

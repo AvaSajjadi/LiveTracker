@@ -122,11 +122,11 @@ def test_without_an_approved_rule_it_points_back_to_rules(env):
     assert not button(at, "live_start")
 
 
-def test_without_model_b_it_says_so(env):
+def test_without_a_behavior_model_it_says_so(env):
     root, _ = env
     for f in (root / "models").iterdir():
         f.unlink()
-    assert "Model B is not on this computer" in texts(open_view(with_source(source(root))).warning)
+    assert "No behavior model is on this computer" in texts(open_view(with_source(source(root))).warning)
 
 
 # ---- before starting ----

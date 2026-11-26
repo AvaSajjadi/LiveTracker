@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .calms21 import TORSO_KEYPOINTS
+from etholive.calms21 import TORSO_KEYPOINTS
 
 POSITIONS_FILE = "live_positions.csv"
 SCORES_FILE = "live_scores.csv"

@@ -124,11 +124,11 @@ from pathlib import Path
 import numpy as np
 
 from . import investigation_contracts as ic
-from .calms21 import FPS, IMAGE_SIZE, MICE, TORSO_KEYPOINTS, _session_to_long, load_calms21
-from .features import FeatureParams, body_center, dyadic_features, frame_tracking_ok
+from etholive.calms21 import FPS, IMAGE_SIZE, MICE, TORSO_KEYPOINTS, _session_to_long, load_calms21
+from etholive.features import FeatureParams, body_center, dyadic_features, frame_tracking_ok
 from .investigation_events import (IMPLEMENTATION, IMPLEMENTATION_VERSION, SourceUnavailable, _method,
                                    session_labels, coverage_metadata)
-from .quality import SUGGESTED_MIN_SCORE, flag_tracking
+from etholive.quality import SUGGESTED_MIN_SCORE, flag_tracking
 
 __all__ = ["EvidenceContext", "FEATURE_LOOKBACK", "SMOOTHER_MEMORY_FRAMES", "SessionData", "check_tracking_quality",
            "evidence_context", "load_pose_session",
@@ -461,9 +461,18 @@ CODE_FILES = ("investigation_windows.py", "investigation_events.py", "investigat
               "investigation_sources.py", "score_drops.py", "event_log.py")
 
 
+def code_file(name):
+    """Path of one fingerprinted source file: in this package, or in the etholive package for the
+    feature and data modules that moved there (features, quality, filters, calms21)."""
+    here = Path(__file__).parent / name
+    if here.is_file():
+        return here
+    import etholive
+    return Path(etholive.__file__).parent / name
+
+
 def _code_identity():
-    here = Path(__file__).parent
-    files = {name: hashlib.sha256((here / name).read_bytes()).hexdigest() for name in CODE_FILES}
+    files = {name: hashlib.sha256(code_file(name).read_bytes()).hexdigest() for name in CODE_FILES}
     combined = hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
     return combined, files
 

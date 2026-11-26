@@ -14,9 +14,9 @@ import mimetypes
 
 import pandas as pd
 
-from .calms21 import FPS, IMAGE_SIZE, KEYPOINTS, MICE
-from .skeleton import PROVISIONAL_EDGES, mouse_skeleton
-from .quality import SUGGESTED_MIN_SCORE
+from etholive.calms21 import FPS, IMAGE_SIZE, KEYPOINTS, MICE
+from etholive.skeleton import PROVISIONAL_EDGES, mouse_skeleton
+from etholive.quality import SUGGESTED_MIN_SCORE
 
 COLOURS = {"a": "#27c9ed", "b": "#ff9d28"}
 DISCLAIMER = "PROVISIONAL connections: inferred from keypoint names, not confirmed official CalMS21 anatomy."

@@ -26,8 +26,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .calms21 import FPS, TORSO_KEYPOINTS, flag_quality, load_calms21
-from .features import compute_features, keypoint_features, tracking_warning_events
+from etholive.calms21 import FPS, TORSO_KEYPOINTS, flag_quality, load_calms21
+from etholive.features import compute_features, keypoint_features, tracking_warning_events
 from .investigation_data import CacheError, ExtractionRefused, verified_sessions
 
 __all__ = ["BUILD_COMMAND", "DEFAULT_CACHE", "DEFAULT_MANIFEST", "SessionView", "SessionUnavailable",

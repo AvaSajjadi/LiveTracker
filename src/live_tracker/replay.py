@@ -75,13 +75,13 @@ import numpy as np
 import pandas as pd
 
 from . import event_log as el
-from .calms21 import TORSO_KEYPOINTS
+from etholive.calms21 import TORSO_KEYPOINTS
 from .fake_scores import SYNTHETIC_PREFIX
-from .features import tracking_warning_events
+from etholive.features import tracking_warning_events
 from .monitor import DEFAULT_FPS, Monitor, MonitorInputError, _parse_score, _parse_tracking, normalize_rule
-from .quality import SUGGESTED_MIN_SCORE
+from etholive.quality import SUGGESTED_MIN_SCORE
 from .rules import RuleSet
-from .skeleton import mouse_skeleton
+from etholive.skeleton import mouse_skeleton
 
 __all__ = ["PLAYBACK_SPEEDS", "REPLAY_BANNER", "FrameState", "ReplayError", "ReplaySession", "TrackingWarning",
            "build_replay", "build_replays", "causal_pose_flags", "replay_run_id", "run_paths", "tracking_warnings"]

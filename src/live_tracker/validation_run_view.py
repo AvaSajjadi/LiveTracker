@@ -53,7 +53,7 @@ from pathlib import Path
 from . import event_log as el
 from . import investigation_tools_v1 as v1
 from . import timebase as tb
-from .evaluate import ATTACK_RULE_V1
+from etholive.evaluate import ATTACK_RULE_V1
 from .investigation_data import load_manifest
 
 __all__ = ["DISCLOSURES", "RUNS_DIR_ENV", "RunUnavailable", "VERIFICATION_LEVELS", "VerifiedRun", "comparison_rows",

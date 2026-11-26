@@ -36,7 +36,7 @@ The numbers above do not use them.
 
 ## Calibration: NOT applied (still to do)
 
-`plan/IGOR.md` item 9 asked for scores calibrated on validation. It was not done, so the saved models give **raw
+The team plan asked for scores calibrated on validation. It was not done, so the saved models give **raw
 class-weighted logistic regression scores**. A score of 0.8 is not an 80 % chance. Say this in the report.
 
 Calibration code is in `classify.py` and is **off** by default. Turn it on with `FitParams(calibrate="sigmoid")`.

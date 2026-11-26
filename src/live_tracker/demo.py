@@ -46,8 +46,10 @@ def find_demos(root=None):
 
 
 def model_available(root=None):
+    """EthoLive (models/etholive/mouse.pt) or, as the fallback, model B."""
     base = Path(root) if root is not None else rc.ROOT
-    return all((base / f"{MODEL}{ext}").is_file() for ext in (".joblib", ".json"))
+    return ((base / f"{rc.ETHOLIVE}.pt").is_file()
+            or all((base / f"{MODEL}{ext}").is_file() for ext in (".joblib", ".json")))
 
 
 def length_s(demo):

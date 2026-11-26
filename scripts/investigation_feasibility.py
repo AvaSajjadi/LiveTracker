@@ -56,11 +56,11 @@ from pathlib import Path
 
 import numpy as np
 
-from live_tracker.calms21 import FPS, IMAGE_SIZE, TORSO_KEYPOINTS, load_calms21
-from live_tracker.features import FeatureParams, body_center, compute_features
+from etholive.calms21 import FPS, IMAGE_SIZE, TORSO_KEYPOINTS, load_calms21
+from etholive.features import FeatureParams, body_center, compute_features
 from live_tracker.investigation_data import (peak_rss_mb, sha256_file, unlisted_files,
                                              verified_sessions)
-from live_tracker.quality import SUGGESTED_MIN_SCORE, flag_tracking
+from etholive.quality import SUGGESTED_MIN_SCORE, flag_tracking
 
 ROOT = Path(__file__).resolve().parents[1]
 WINDOW_S = (1, 2, 3)
@@ -402,11 +402,13 @@ def _git(*args):
 
 
 def code_identity():
-    files = ["scripts/investigation_feasibility.py", "src/live_tracker/investigation_data.py",
-             "src/live_tracker/calms21.py", "src/live_tracker/quality.py",
-             "src/live_tracker/features.py", "src/live_tracker/filters.py"]
+    import etholive
+    pkg = Path(etholive.__file__).parent              # feature and data modules live in the EthoLive package
+    files = {"scripts/investigation_feasibility.py": ROOT / "scripts/investigation_feasibility.py",
+             "src/live_tracker/investigation_data.py": ROOT / "src/live_tracker/investigation_data.py",
+             **{f"etholive/{n}.py": pkg / f"{n}.py" for n in ("calms21", "quality", "features", "filters")}}
     return {"git_head": _git("rev-parse", "HEAD"),
-            "files_sha256": {f: sha256_file(ROOT / f) for f in files}}
+            "files_sha256": {name: sha256_file(path) for name, path in files.items()}}
 
 
 def settings():

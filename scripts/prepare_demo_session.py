@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from live_tracker.calms21 import _read_json, _sessions, check_manifest, load_calms21  # noqa: E402
+from etholive.calms21 import _read_json, _sessions, check_manifest, load_calms21  # noqa: E402
 
 
 def main(argv=None):

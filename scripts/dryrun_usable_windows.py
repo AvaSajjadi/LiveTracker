@@ -12,8 +12,8 @@ import json
 
 import numpy as np
 
-from live_tracker.calms21 import FPS, load_calms21
-from live_tracker.features import compute_features
+from etholive.calms21 import FPS, load_calms21
+from etholive.features import compute_features
 
 TORSO = ("neck", "left_hip", "right_hip")
 MIN_USABLE = 0.8     # contract: usable_fraction for a "reliable" window

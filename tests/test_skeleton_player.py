@@ -8,8 +8,8 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from live_tracker import skeleton_player as sp, uploads, flow
-from live_tracker.calms21 import KEYPOINTS
-from live_tracker.skeleton import mouse_skeleton
+from etholive.calms21 import KEYPOINTS
+from etholive.skeleton import mouse_skeleton
 from video_fixtures import fake_mp4
 
 

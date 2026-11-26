@@ -28,8 +28,8 @@ ASSUMED manifest layout (change load_manifest when Igor's file lands):
 
 Usage:
   python scripts/ablation.py --basic basic.csv --scope scope.csv --labels labels.csv \\
-      --manifest splits/split_manifest.json --fit live_tracker.classify:fit_scores \\
-      --evaluate live_tracker.evaluate:summary_metrics --primary macro_f1
+      --manifest splits/split_manifest.json --fit etholive.classify:fit_scores \\
+      --evaluate etholive.evaluate:summary_metrics --primary macro_f1
   add --final once, at the very end, to also evaluate the test set.
 """
 

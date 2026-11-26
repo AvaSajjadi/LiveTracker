@@ -13,9 +13,10 @@ from __future__ import annotations
 
 import numpy as np
 
-from .calms21 import IMAGE_SIZE
+from etholive.calms21 import IMAGE_SIZE
 
 MIN_AREA = 0.02                     # the video must cover at least 2% of the picture
+FRAME = {"mouse": IMAGE_SIZE, "fly": (144, 144), "fly_courtship": (144, 144)}     # what each animal's video is stretched to: the shape and size its model trained on
 DEFAULT_CORNERS = ((0.15, 0.15), (0.85, 0.15), (0.85, 0.85), (0.15, 0.85))
 
 
@@ -81,7 +82,8 @@ def outline(image, corners):
     return out
 
 
-def with_screen(estimator, corners):
-    """A pose function that first stretches the screen to the CalMS21 frame, then calls `estimator`."""
+def with_screen(estimator, corners, size=IMAGE_SIZE):
+    """A pose function that first stretches the screen to `size` (FRAME[animal]), then calls `estimator`. A fly chamber is square:
+    stretched to the mouse frame it would be 1.8 times too wide, so fly lengths and speeds would depend on the heading."""
     corners = check_corners(corners)
-    return lambda image: estimator(warp(image, corners))
+    return lambda image: estimator(warp(image, corners, size))

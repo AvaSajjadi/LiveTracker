@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 
 from live_tracker import run_sources as rs
-from live_tracker.calms21 import KEYPOINTS
+from etholive.calms21 import KEYPOINTS
 
 
 @pytest.fixture

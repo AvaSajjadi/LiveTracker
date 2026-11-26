@@ -13,9 +13,9 @@ import os
 import time
 from pathlib import Path
 
-from .calms21 import IMAGE_SIZE
-from .quality import SUGGESTED_MIN_SCORE
-from .skeleton import PROVISIONAL_EDGES
+from etholive.calms21 import IMAGE_SIZE
+from etholive.quality import SUGGESTED_MIN_SCORE
+from etholive.skeleton import PROVISIONAL_EDGES
 
 PREVIEW_FILE = "preview.jpg"
 PREVIEW_EVERY_S = 0.2

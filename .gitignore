@@ -1,14 +1,38 @@
+# environments and caches
 .venv/
 __pycache__/
 .pytest_cache/
 *.pyc
+*.egg-info/
 .DS_Store
-data/raw/*
-!data/raw/.gitkeep
-data/processed/
+
+# local data and run outputs (datasets are downloaded, never committed)
+data
+data/
+outputs/
+backups/
+runs/
+*.zip
+*.whl
+
+# secrets
 .env
 .env.*
 !.env.example
-*.zip
-outputs/
-*.egg-info/
+
+# model weights: downloaded into models/ (models/README.md); settings files stay in git
+models/**/*.pt
+models/**/*.bin
+models/**/*.pb
+models/pose/*_openvino_model/
+models/etholive/.cache/
+models/.mousescope_cache/
+
+# hand-count pictures: rebuilt exactly by scripts/make_climb_count_pack.py (the count tables are kept)
+hand_counts/**/*.png
+
+# development tool settings
+.claude/
+CLAUDE.md
+.vscode/
+.idea/

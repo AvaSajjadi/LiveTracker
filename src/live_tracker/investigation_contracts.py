@@ -73,8 +73,8 @@ import statistics
 from dataclasses import asdict, dataclass
 from typing import Any, Callable, Optional, Protocol, runtime_checkable
 
-from .calms21 import FPS
-from .features import DYADIC_COLS
+from etholive.calms21 import FPS
+from etholive.features import DYADIC_COLS
 from .rules import CLASSIFIER_BEHAVIORS
 
 __all__ = [

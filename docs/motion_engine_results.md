@@ -124,7 +124,7 @@ manifest's validation split. About 4 s per session.
 ## Reproduce
 
 ```
-# feature files: python -m live_tracker.classify features --train ... --test ...   (Igor; needs pyarrow)
+# feature files: python -m etholive.classify features --train ... --test ...   (Igor; needs pyarrow)
 python scripts/ablation.py --basic data/processed/basic.parquet --scope data/processed/motion.parquet \
     --labels data/processed/labels.parquet --manifest splits/split_manifest.json \
     --fit live_tracker.classify:fit_scores --evaluate live_tracker.evaluate:summary_metrics --primary macro_f1

@@ -11,9 +11,9 @@ import pytest
 
 import live_tracker.replay as rp
 import live_tracker.replay_view as rv
-from live_tracker.calms21 import KEYPOINTS
+from etholive.calms21 import KEYPOINTS
 from live_tracker.fake_scores import DEMO_SESSION, demo_scores
-from live_tracker.skeleton import mouse_skeleton
+from etholive.skeleton import mouse_skeleton
 from test_replay import R_ALERT, ruleset
 
 

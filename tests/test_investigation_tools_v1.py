@@ -15,7 +15,7 @@ import pytest
 from live_tracker import investigation_tools_v1 as v1
 from live_tracker import investigation_windows as iw
 from live_tracker import timebase as tb
-from live_tracker.calms21 import KEYPOINTS, _session_to_long
+from etholive.calms21 import KEYPOINTS, _session_to_long
 from live_tracker.fake_scores import Segment, build_scores
 from live_tracker.rules import RuleSet
 

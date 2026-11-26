@@ -6,7 +6,7 @@ import pytest
 from live_tracker import run_sources as rsrc
 from live_tracker import screen_map as sm
 from live_tracker import uploads as up
-from live_tracker.calms21 import IMAGE_SIZE
+from etholive.calms21 import IMAGE_SIZE
 
 W, H = 640, 480
 BOX = ((160, 120), (480, 120), (480, 360), (160, 360))                 # a bright box on a dark picture (pixels)

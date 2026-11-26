@@ -4,8 +4,22 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "live-tracker"
-version = "0.1.0"
+version = "0.2.0"
+description = "Live animal behavior monitoring for laboratory video: pose, behavior scores, researcher-approved alerts"
+readme = "README.md"
 requires-python = ">=3.10"
+# The behavior model is EthoLive (separate repository). Until it is published as a package, install it from a
+# local clone first:  pip install -e ../EthoLive   (see README, Installation).
+dependencies = [
+    "etholive>=0.4",
+    "numpy>=1.26,<3",
+    "pandas>=2.1,<3",
+    "scipy>=1.11,<2",
+    "scikit-learn>=1.4,<2",
+    "streamlit>=1.39,<2",
+    "joblib>=1.3,<2",
+    "pyarrow>=14,<27",
+]
 
 [project.optional-dependencies]
 # optional Claude rule-proposal path (src/live_tracker/claude_agent.py); the
@@ -22,5 +36,10 @@ investigation = ["anthropic>=1.15,<2", "httpx2>=2.0,<3"]
 # (pose_backends.py; ultralytics brings torch). An Intel laptop also needs openvino for the OpenVINO weights.
 camera = ["opencv-python-headless>=4.8,<5", "ultralytics>=8.3,<9"]
 
+dev = ["pytest>=8,<10"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

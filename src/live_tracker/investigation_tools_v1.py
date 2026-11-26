@@ -81,7 +81,7 @@ from . import investigation_contracts as ic
 from . import investigation_windows as iw
 from . import score_drops
 from . import timebase as tb
-from .features import DYADIC_COLS, FEATURE_COLS
+from etholive.features import DYADIC_COLS, FEATURE_COLS
 from .monitor import run_monitor
 from .rules import CLASSIFIER_BEHAVIORS, Rule
 

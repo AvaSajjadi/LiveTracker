@@ -6,7 +6,7 @@ The researcher path through the real multipage app, in one Streamlit session
 of session -> summary. The journal on disk is then read back independently and
 summarized again, so the page, the journal and the summary agree. The page and
 module details are covered by test_rules_page, test_replay_page and
-test_summary. No network, no API key, no real data (docs/day4_synthetic_demo.md).
+test_summary. No network, no API key, no real data.
 """
 
 from pathlib import Path

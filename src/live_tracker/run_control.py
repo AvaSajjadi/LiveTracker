@@ -252,6 +252,23 @@ def progress(status):
         return 0.0
 
 
+MODEL_B = "models/model_b"
+MOUSESCOPE = "models/mousescope"        # MouseScope 0.1 (mousescope.py): kept because the first test run used it
+ETHOLIVE = "models/etholive/mouse"            # EthoLive, the one-file model of the mouse (etholive.py); model B is the fallback
+
+
+def scoring_model(root=None, animal="mouse"):
+    """The behavior model a pose run uses: EthoLive's file for this animal (models/etholive/<animal>.pt); for mice,
+    model B when the file is missing."""
+    base = Path(root) if root is not None else ROOT
+    model = f"models/etholive/{animal}"
+    if (base / f"{model}.pt").is_file():
+        return model
+    if animal != "mouse":
+        raise FileNotFoundError(f"no EthoLive model for {animal} ({model}.pt)")
+    return MODEL_B
+
+
 # ---- what can be started here ----
 
 def available_sources(root=None):

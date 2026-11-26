@@ -15,8 +15,8 @@ import json
 
 import pandas as pd
 
-from live_tracker.calms21 import FPS
-from live_tracker.evaluate import monitor_event_metrics
+from etholive.calms21 import FPS
+from etholive.evaluate import monitor_event_metrics
 from live_tracker.rules import Rule
 
 THRESHOLDS = (0.3, 0.4, 0.5, 0.6, 0.7)

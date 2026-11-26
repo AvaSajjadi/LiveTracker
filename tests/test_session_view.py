@@ -13,8 +13,8 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from live_tracker import session_view as sv
-from live_tracker.calms21 import FPS
-from live_tracker.features import KEYPOINT_COLS
+from etholive.calms21 import FPS
+from etholive.features import KEYPOINT_COLS
 from live_tracker.investigation_data import extract_sessions, session_filename
 
 PAGE = str(Path(__file__).resolve().parents[1] / "pages" / "4_Real_Session.py")

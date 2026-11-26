@@ -16,7 +16,7 @@ import pytest
 from PIL import Image, ImageDraw
 
 from live_tracker import skeleton_player as sp
-from live_tracker.calms21 import KEYPOINTS
+from etholive.calms21 import KEYPOINTS
 
 
 def test_real_decoded_frames_seeks_quality_and_fallback(tmp_path):

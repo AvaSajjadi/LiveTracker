@@ -5,7 +5,7 @@ screens live here, on their own page, so that nothing of the camera work is lost
 
 Two ways to use a camera (see docs/camera.md):
   - Live real pose: the pose model (models/pose/pose_model.json, on a Mac pose_model_mac.json) finds the mice in each picture;
-    see docs/pose_model.md.
+    see docs/pose_model.md in the EthoLive repository.
   - Record, then analyze with MARS (real pose, not live): the camera is recorded with the screen stretched to 1024 x 570, MARS runs on the
     recording in the background, and the result becomes the source.
 """

@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 
 from live_tracker import uploads as up
-from live_tracker.calms21 import KEYPOINTS, MICE
+from etholive.calms21 import KEYPOINTS, MICE
 
 from pose_fixtures import make_poses
 

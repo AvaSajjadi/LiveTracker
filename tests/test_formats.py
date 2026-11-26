@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from live_tracker.formats import inject_tracking_failures, wide_to_long
-from live_tracker.quality import flag_tracking, tracking_loss_events
+from etholive.quality import flag_tracking, tracking_loss_events
 
 
 def wide(n=60):

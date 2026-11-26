@@ -24,14 +24,14 @@ import numpy as np
 import pandas as pd
 from PIL import Image, ImageDraw
 
-from .calms21 import IMAGE_SIZE, KEYPOINTS, MICE, TORSO_KEYPOINTS
+from etholive.calms21 import IMAGE_SIZE, KEYPOINTS, MICE, TORSO_KEYPOINTS
 from .fake_scores import (DEMO_SESSION, SCORE_COLS, SYNTHETIC_PREFIX, Segment, TrackingLoss, build_scores,
                           demo_scores)
-from .quality import flag_tracking
+from etholive.quality import flag_tracking
 from .monitor import DEFAULT_FPS
-from .quality import SUGGESTED_MIN_SCORE
+from etholive.quality import SUGGESTED_MIN_SCORE
 from .replay import FROZEN_MIN_FRAMES, PLAYBACK_SPEEDS, WARNING_FLAGS, ReplayError, tracking_warnings
-from .skeleton import EDGE_STATUS
+from etholive.skeleton import EDGE_STATUS
 
 ROOT = Path(__file__).resolve().parents[2]
 REPLAY_DIR_ENV = "LIVE_TRACKER_REPLAY_DIR"

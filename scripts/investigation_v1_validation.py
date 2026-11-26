@@ -56,7 +56,7 @@ from live_tracker import investigation_contracts as ic  # noqa: E402
 from live_tracker import investigation_tools_v1 as v1  # noqa: E402
 from live_tracker import score_drops  # noqa: E402
 from live_tracker import validation_run_view as vrv  # noqa: E402
-from live_tracker.evaluate import ATTACK_RULE_V1  # noqa: E402
+from etholive.evaluate import ATTACK_RULE_V1  # noqa: E402
 from live_tracker.investigation_data import CacheError, ExtractionRefused, load_manifest  # noqa: E402
 from live_tracker.investigation_events import AnnotationEventSource  # noqa: E402
 

@@ -40,5 +40,5 @@ def test_cli_runs(tmp_path, capsys):
 
 
 def test_loader_is_reexported():
-    from live_tracker import calms21
+    from etholive import calms21
     assert load_calms21 is calms21.load_calms21

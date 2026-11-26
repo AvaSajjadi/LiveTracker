@@ -17,7 +17,7 @@ def load(name):
     return mod
 
 
-rep, mars_acc = load("accuracy_precision_report"), load("accuracy_mars_handlabels")
+rep = load("accuracy_precision_report")
 
 
 def synthetic_sessions(n_sessions=3, frames=400, miss_in=None):
@@ -70,22 +70,6 @@ def test_the_stretch_is_accurate_to_about_a_pixel_and_the_recording_has_the_righ
     assert max(k["corner_error_px"]) < 2.5 and k["stretch_repeatable"]
     rec = k["recording"]
     assert rec["frames_in_video"] == 150 and rec["video_fps"] == pytest.approx(30.0, abs=0.5) and rec["length_error_s"] <= 0.05
-
-
-def test_the_mars_summary_splits_touching_from_apart_and_names_the_keypoints():
-    errors = np.zeros((4, 2, 7))
-    errors[2:] = 12.0                                                  # the last two pictures have big errors
-    touching = [False, False, True, True]
-    s = mars_acc.summarize(errors, touching, with_parts=True)
-    assert s["median_apart"] == 0.0 and s["median_touching"] == 12.0 and s["within_5"] == 0.5 and s["within_10"] == 0.5
-    assert set(s["per_keypoint"]) == {"nose", "right_ear", "left_ear", "neck", "right_side", "left_side", "tail_base"}
-    assert set(s["per_mouse"]) == {"black", "white"}
-
-
-def test_the_degrade_step_keeps_the_picture_size_and_changes_it():
-    img = (np.random.default_rng(0).random((570, 1024, 3)) * 255).astype(np.uint8)
-    d = mars_acc.degrade(img)
-    assert d.shape == img.shape and not np.array_equal(d, img)
 
 
 def test_the_report_renders_every_section_and_says_what_is_not_measured():

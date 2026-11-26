@@ -10,7 +10,7 @@ import live_tracker.replay_view as rv
 from live_tracker import flow
 from live_tracker.rule_workflow import RuleWorkflow
 from live_tracker import skeleton_player as sp
-from live_tracker.calms21 import KEYPOINTS
+from etholive.calms21 import KEYPOINTS
 from live_tracker.uploads import SessionSource
 
 PAGE = str(Path(__file__).resolve().parents[1] / "pages" / "2_Replay.py")

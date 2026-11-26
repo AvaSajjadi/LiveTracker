@@ -10,7 +10,7 @@ import pytest
 from live_tracker import live_session as ls
 from live_tracker import monitor_runner as mr
 from live_tracker import run_control as rc
-from live_tracker.calms21 import KEYPOINTS, MICE
+from etholive.calms21 import KEYPOINTS, MICE
 from live_tracker.rules import Rule
 from live_tracker.uploads import SessionSource
 
@@ -77,7 +77,7 @@ def test_start_live_writes_a_config_with_the_researchers_rules(tmp_path, monkeyp
     run_dir = ls.start_live(source(tmp_path), [approved_rule()], wait_for_go=True,
                             launcher=lambda path: launched.append(path) or 7)
     cfg = json.loads((run_dir / "config.json").read_text(encoding="utf-8"))
-    assert launched == [run_dir / "config.json"] and cfg["wait_for_go"] is True and cfg["model"] == ls.MODEL
+    assert launched == [run_dir / "config.json"] and cfg["wait_for_go"] is True and cfg["model"] == rc.scoring_model()
     assert cfg["source"]["kind"] == "upload_poses" and cfg["source"]["session"] == "UPLOAD_x"
     assert [r["rule_id"] for r in cfg["rules"]] == ["R1"] and cfg["schedule"]["status"] == "approved"
     assert cfg["speed"] == 1.0 and cfg["fps"] == 30.0

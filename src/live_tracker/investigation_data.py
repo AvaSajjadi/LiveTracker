@@ -90,7 +90,7 @@ try:  # not available on Windows; memory figures are then reported as None
 except ImportError:  # pragma: no cover - exercised by monkeypatching in tests
     resource = None
 
-from .calms21 import VOCAB, _sessions, load_calms21
+from etholive.calms21 import VOCAB, _sessions, load_calms21
 
 FORMAT = "live-tracker-calms21-extraction/2"
 DEFAULT_OUT = Path("data/raw/calms21_validation")

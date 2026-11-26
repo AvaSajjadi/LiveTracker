@@ -15,11 +15,11 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from live_tracker.filters import smooth_dataframe
+from etholive.filters import smooth_dataframe
 from live_tracker.formats import inject_tracking_failures, wide_to_long
 from live_tracker.motion import frame_features
 from live_tracker.params import FROZEN_MIN_FRAMES, MAX_SPEED_PX_S, ONE_EURO
-from live_tracker.quality import flag_tracking, tracking_loss_events, window_quality
+from etholive.quality import flag_tracking, tracking_loss_events, window_quality
 from live_tracker.ui_style import apply as apply_style
 
 DEMO_CSV = Path(__file__).resolve().parents[1] / 'example_pose_demo.csv'

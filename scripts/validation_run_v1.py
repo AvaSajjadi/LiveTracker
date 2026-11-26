@@ -55,7 +55,7 @@ from live_tracker import investigation_tools_v1 as v1  # noqa: E402
 from live_tracker import investigation_windows as iw  # noqa: E402
 from live_tracker import score_drops  # noqa: E402
 from live_tracker import timebase as tb  # noqa: E402
-from live_tracker.evaluate import ATTACK_RULE_V1, monitor_event_metrics  # noqa: E402
+from etholive.evaluate import ATTACK_RULE_V1, monitor_event_metrics  # noqa: E402
 from live_tracker.investigation_data import (CacheError, ExtractionRefused, split_coverage,  # noqa: E402
                                              verified_sessions)
 from live_tracker.investigation_events import AnnotationEventSource  # noqa: E402

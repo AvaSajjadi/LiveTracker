@@ -37,7 +37,7 @@ Time contract (Day 1: regularly sampled input only)
   end_s - start_s up to jitter, as in the §4 example). It is not an observation
   (that frame may not exist), so it is the nominal slot time.
 
-Rule semantics (provisional; meaning from rules.py and plan/SYED.md)
+Rule semantics (provisional; meaning from rules.py and the team agreement)
 --------------------------------------------------------------------
 - Confidence = mean score over the bout's evidence frames up to and including
   the firing frame. It is fixed at firing; later frames never change it or the

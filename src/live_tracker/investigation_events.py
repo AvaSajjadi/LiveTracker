@@ -91,7 +91,7 @@ from typing import Protocol
 import numpy as np
 
 from . import investigation_contracts as ic
-from .calms21 import FPS, load_calms21
+from etholive.calms21 import FPS, load_calms21
 from .investigation_data import (INDEX_NAME, CacheError, ExtractionRefused, cache_lock, load_manifest,
                                  verified_sessions)
 

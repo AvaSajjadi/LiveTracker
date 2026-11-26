@@ -11,8 +11,8 @@ from pathlib import Path
 import pytest
 
 import live_tracker.investigation_contracts as ic
-from live_tracker.calms21 import FPS
-from live_tracker.features import DYADIC_COLS
+from etholive.calms21 import FPS
+from etholive.features import DYADIC_COLS
 from live_tracker.investigation_contracts import (CONTRACT_VERSION, PROVISIONAL_SUFFICIENCY,
                                                   ContractError, EvidencePolicy, ForbiddenEvidence,
                                                   SufficiencyCriteria, ToolContractViolation,

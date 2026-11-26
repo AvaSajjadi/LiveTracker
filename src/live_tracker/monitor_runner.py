@@ -517,11 +517,28 @@ def build_scorer(config, source, root=ROOT):
     if not config.model:
         raise RunRefusedError("a pose source needs a model, for example models/model_b")
     import joblib
-    from .live_scoring import LiveScorer
+    from etholive.live_scoring import LiveScorer
     base = Path(config.model) if Path(config.model).is_absolute() else Path(root) / config.model
+    chunk = LIVE_SCORER_CHUNK if getattr(source, "live", False) else DEFAULT_SCORER_CHUNK
+    if base.parent.name == "etholive" and base.with_suffix(".pt").is_file():           # EthoLive, the one-file model
+        from etholive import scope_model
+        behavior = scope_model.load_behavior(base.with_suffix(".pt"))
+        if behavior.species.name.startswith("fly") and float(config.fps) != behavior.species.fps:
+            raise RunRefusedError(f"the fly model works at {behavior.species.fps:g} frames per second and this run is set to "
+                                  f"{config.fps:g}: its speeds would be wrong. Resample the recording (flyvsfly.to_fps).")
+        # a fly camera is rarely the training camera: measure it, as the Boy meets boy recordings needed (docs/etholive.md)
+        camera = ({"setup": "auto", "picture_size": lambda: source.picture_size}
+                  if behavior.species.name.startswith("fly") and getattr(source, "live", False) else {})
+        return LiveScorer(behavior, behavior.feature_columns, session=source.session, features="basic,motion",
+                          fps=config.fps, chunk=chunk, **camera)
+    if base.with_suffix(".pt").is_file() and base.name.startswith("mousescope"):    # MouseScope 0.1
+        from etholive import mousescope
+        behavior = mousescope.load_behavior(base.with_suffix(".pt"))
+        return LiveScorer(behavior, behavior.feature_columns, session=source.session, features="basic,motion",
+                          fps=config.fps, chunk=chunk)
     info = json.loads(base.with_suffix(".json").read_text(encoding="utf-8"))
     import sklearn
-    retrain = (f"Retrain it with this Python: PYTHONPATH=src python -m live_tracker.classify train --name {base.name} "
+    retrain = (f"Retrain it with this Python: PYTHONPATH=src python -m etholive.classify train --name {base.name} "
                f"--features {info.get('features', 'basic,motion')} (see docs/run_on_another_computer.md).")
     trained_with = info.get("sklearn_version")
     if trained_with and trained_with != sklearn.__version__:
@@ -534,7 +551,6 @@ def build_scorer(config, source, root=ROOT):
                               f"({type(exc).__name__}). It was probably trained with another version. {retrain}") from exc
     # A live camera must not fall behind: the features of the last 6 s are computed again for every chunk (about 130 ms), so a chunk of 5
     # frames (167 ms) leaves no room at 30 fps. 15 frames spread that cost; the price is up to half a second more delay for an alert.
-    chunk = LIVE_SCORER_CHUNK if getattr(source, "live", False) else DEFAULT_SCORER_CHUNK
     return LiveScorer(model, info["feature_columns"], session=source.session, features=info.get("features", "basic,motion"),
                       fps=config.fps, chunk=chunk)
 

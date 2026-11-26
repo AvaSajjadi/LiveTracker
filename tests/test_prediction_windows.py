@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-import live_tracker.calms21 as calms21
+import etholive.calms21 as calms21
 import live_tracker.event_log as el
 import live_tracker.investigation_contracts as ic
 import live_tracker.investigation_events as ie

@@ -7,8 +7,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from live_tracker.calms21 import FPS, KEYPOINTS, MICE
-from live_tracker.classify import feature_columns, session_features
+from etholive.calms21 import FPS, KEYPOINTS, MICE
+from etholive.classify import feature_columns, session_features
 
 SESSION = "SYNTHETIC_live_01"
 

@@ -26,7 +26,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from live_tracker import calms21                      # noqa: E402
+from etholive import calms21                      # noqa: E402
 from live_tracker.point_stabilizer import PointStabilizer   # noqa: E402
 
 BLANK = np.zeros((4, 4, 3), np.uint8)

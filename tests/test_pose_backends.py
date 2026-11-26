@@ -6,9 +6,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from live_tracker import pose_backends as pb
+from etholive import pose_backends as pb
 from live_tracker import pose_model as pm
-from live_tracker.calms21 import KEYPOINTS
+from etholive.calms21 import KEYPOINTS
 
 
 class T:
@@ -114,18 +114,6 @@ def test_missing_weights_are_said_plainly(tmp_path):
     assert fn is None and "FileNotFoundError" in reason
 
 
-def test_the_stub_backend_follows_the_clock_and_is_not_a_model(monkeypatch, tmp_path):
-    rows = [{"mouse": m, "keypoint": k, "frame": f, "x": float(f), "y": 1.0, "score": 0.9}
-            for f in range(100, 106) for m in "ab" for k in KEYPOINTS]
-    pd.DataFrame(rows).to_parquet(tmp_path / "p.parquet", index=False)
-    clock = iter([10.0, 10.0, 10.0 + 2 / 30.0, 99.0])
-    monkeypatch.setattr(pb.time, "perf_counter", lambda: next(clock))
-    fn = pb.stub_factory({"poses": str(tmp_path / "p.parquet"), "start_frame": 100}, tmp_path)
-    img = np.zeros((4, 4, 3), np.uint8)
-    assert fn(img)["x"].iloc[0] == 100.0                                # the first call is frame 100
-    assert fn(img)["x"].iloc[0] == 100.0
-    assert fn(img)["x"].iloc[0] == 102.0                                # two frame times later
-    assert fn(img)["x"].iloc[0] == 105.0                                # past the end: the last frame
 
 
 def test_hold_keeps_a_missed_mouse_for_a_few_pictures_and_then_lets_it_go(monkeypatch, tmp_path):

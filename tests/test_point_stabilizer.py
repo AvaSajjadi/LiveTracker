@@ -7,7 +7,7 @@ import pandas as pd
 
 from live_tracker import point_stabilizer as ps
 from live_tracker import pose_model as pm
-from live_tracker.calms21 import KEYPOINTS, MICE
+from etholive.calms21 import KEYPOINTS, MICE
 
 
 class Clock:
@@ -101,7 +101,7 @@ def test_a_missing_keypoint_stays_missing():
 
 
 def test_it_is_off_unless_the_settings_ask_for_it(monkeypatch, tmp_path):
-    from live_tracker import pose_backends as pb
+    from etholive import pose_backends as pb
 
     class Fake:
         pass

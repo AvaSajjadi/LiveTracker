@@ -16,14 +16,14 @@ import pandas as pd
 import pytest
 
 import live_tracker.investigation_windows as iw
-from live_tracker.calms21 import FPS, TORSO_KEYPOINTS
-from live_tracker.features import FeatureParams, dyadic_features
-from live_tracker.filters import one_euro_filter
+from etholive.calms21 import FPS, TORSO_KEYPOINTS
+from etholive.features import FeatureParams, dyadic_features
+from etholive.filters import one_euro_filter
 from live_tracker.investigation_contracts import (CONTRACT_VERSION, EvidencePolicy, ForbiddenEvidence,
                                                   baseline_window_id, call_tool, episode_id, pre_window_id)
 from live_tracker.investigation_data import INDEX_NAME, extract_sessions, verified_sessions
 from live_tracker.investigation_events import CalMS21InvestigationTools
-from live_tracker.quality import flag_tracking
+from etholive.quality import flag_tracking
 
 ROOT = Path(__file__).resolve().parents[1]
 VOCAB = {"attack": 0, "investigation": 1, "mount": 2, "other": 3}
@@ -160,7 +160,7 @@ def test_feature_lookback_matches_avas_features(feature):
     kp, sc = arrays(VAL_A, 120)
     rng = np.random.default_rng(0)
     kp[:, 1, 0, :] += np.cumsum(rng.normal(0, 3, 120))[:, None]   # varying speeds (correlation defined)
-    from live_tracker.calms21 import _session_to_long
+    from etholive.calms21 import _session_to_long
     poses = _session_to_long(VAL_A, {"keypoints": kp, "scores": sc})
     poses = poses[poses["keypoint"].isin(TORSO_KEYPOINTS)]
     flags = flag_tracking(poses, **iw.FLAG_SETTINGS)
@@ -619,7 +619,7 @@ def test_result_provenance_and_methodology(env):
     res = features(env, episodes=[ep(VAL_A, 300)], baseline=base())
     prov = res["provenance"]
     here = Path(iw.__file__).parent
-    files = {n: hashlib.sha256((here / n).read_bytes()).hexdigest() for n in iw.CODE_FILES}
+    files = {n: hashlib.sha256(iw.code_file(n).read_bytes()).hexdigest() for n in iw.CODE_FILES}
     assert prov["code_sha256"] == hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
     assert {d["kind"] for d in prov["data"]} == {"synthetic_fixture"}
     names = {m["name"] for m in res["methodology"]}

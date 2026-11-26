@@ -13,9 +13,9 @@ import json
 
 import numpy as np
 
-from live_tracker.calms21 import FPS, IMAGE_SIZE, load_calms21
-from live_tracker.features import frame_tracking_ok
-from live_tracker.quality import flag_tracking, interpolate_short_gaps
+from etholive.calms21 import FPS, IMAGE_SIZE, load_calms21
+from etholive.features import frame_tracking_ok
+from etholive.quality import flag_tracking, interpolate_short_gaps
 from dryrun_usable_windows import BASELINE_S, GAP_S, MIN_BOUT_S, TORSO, label_bouts, usable
 
 PRE_GRID = (1.0, 2.0, 5.0)

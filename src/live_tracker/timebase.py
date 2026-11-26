@@ -57,7 +57,7 @@ from __future__ import annotations
 import math
 import numbers
 
-from .calms21 import FPS
+from etholive.calms21 import FPS
 
 __all__ = ["FPS_INT", "MAX_FRAME", "WindowError", "boundary_frame", "duration_frames", "frame_time_s",
            "window_frames", "window_s"]

@@ -1,4 +1,4 @@
-"""Quality and smoothing values chosen on real CalMS21 data (plan/AVA.md task 8).
+"""Quality and smoothing values chosen on real CalMS21 data.
 
 Tuned on the 56 TRAIN sessions and re-checked on the 14 VALIDATION sessions
 (torso keypoints). Test sessions were never read. Reproduce with

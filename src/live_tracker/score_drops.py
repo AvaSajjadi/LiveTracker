@@ -65,7 +65,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .calms21 import FPS
+from etholive.calms21 import FPS
 from .investigation_data import load_manifest
 
 __all__ = ["canonical_row", "rows_sha256", "trusted_rows_sha256", "ArchiveIntegrityError", "MAX_ARCHIVE_BYTES", "MAX_MEMBER_BYTES", "SCORE_COLUMNS", "ScoreDrop",

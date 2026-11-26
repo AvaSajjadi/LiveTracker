@@ -8,8 +8,8 @@ and prints what is there: keys, list lengths, and array shapes. We will use
 its output plus the official readme.md to write the real loader.
 
 Usage (from the repo root):
-    python -m live_tracker.calms21_inspect data/raw/calms21/<file>.json
-    python -m live_tracker.calms21_inspect <file>.json --max-keys 3 --depth 6
+    python -m etholive.calms21_inspect data/raw/calms21/<file>.json
+    python -m etholive.calms21_inspect <file>.json --max-keys 3 --depth 6
 
 Note: the Task 1 JSON may be several hundred MB, so loading it needs RAM.
 """
@@ -63,7 +63,7 @@ def describe(value, depth=5, max_keys=5, indent=0, lines=None):
     return lines
 
 
-from live_tracker.calms21 import load_calms21  # noqa: E402,F401  (real loader lives in calms21.py)
+from etholive.calms21 import load_calms21  # noqa: E402,F401  (real loader lives in calms21.py)
 
 
 def main(argv=None):

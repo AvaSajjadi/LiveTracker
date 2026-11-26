@@ -14,12 +14,12 @@ import pytest
 
 import live_tracker.event_log as el
 import live_tracker.replay as rp
-from live_tracker.calms21 import KEYPOINTS, TORSO_KEYPOINTS
+from etholive.calms21 import KEYPOINTS, TORSO_KEYPOINTS
 from live_tracker.fake_scores import DEMO_SESSION, Segment, TrackingLoss, build_scores, demo_scores
 from live_tracker.monitor import Monitor
-from live_tracker.quality import flag_tracking
+from etholive.quality import flag_tracking
 from live_tracker.rules import RuleSet
-from live_tracker.skeleton import PROVISIONAL_EDGES, keypoint_status, mouse_skeleton
+from etholive.skeleton import PROVISIONAL_EDGES, keypoint_status, mouse_skeleton
 
 FPS = 30.0
 S_END = "SYNTHETIC_bout_to_end"
@@ -646,7 +646,7 @@ def test_b5_a_frozen_warning_appears_only_once_frozen_is_knowable():
 
 
 def test_b5_an_interpolated_gap_is_missing_on_its_own_frames():
-    from live_tracker.quality import interpolate_short_gaps
+    from etholive.quality import interpolate_short_gaps
     pose = pose_table("SYNTHETIC_i", 60, missing=[("a", 1.0, 1.1)])            # 3 frames, later filled
     filled = interpolate_short_gaps(flag_tracking(pose))
     assert filled.query("mouse == 'a' and keypoint == 'neck' and frame == 31")["imputed"].item()

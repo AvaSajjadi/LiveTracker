@@ -9,7 +9,7 @@ import pytest
 from live_tracker import camera_check as cc
 from live_tracker import pose_model as pm
 from live_tracker import run_sources as rsrc
-from live_tracker.calms21 import KEYPOINTS
+from etholive.calms21 import KEYPOINTS
 
 
 def good():

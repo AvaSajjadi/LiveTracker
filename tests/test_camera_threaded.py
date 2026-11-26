@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 from live_tracker import run_sources as rsrc
-from live_tracker.calms21 import KEYPOINTS, MICE
+from etholive.calms21 import KEYPOINTS, MICE
 
 
 def good_pose(image):

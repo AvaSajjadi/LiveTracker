@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 
 from live_tracker import pose_preview as pp
-from live_tracker.calms21 import IMAGE_SIZE
+from etholive.calms21 import IMAGE_SIZE
 
 
 def found():

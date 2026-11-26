@@ -18,10 +18,10 @@ import pandas as pd
 from . import monitor_runner as mr
 from . import run_control as rc
 from . import run_schedule as rs
-from .calms21 import FPS, TORSO_KEYPOINTS
+from etholive.calms21 import FPS, TORSO_KEYPOINTS
 from .pose_preview import PREVIEW_FILE
 
-MODEL = "models/model_b"
+MODEL = "models/model_b"            # the fallback; a run uses rc.scoring_model() (EthoLive when it is there)
 EXTRA_S = 120.0                         # the schedule lasts this much longer than the recording, so it never ends first
 SCHEDULE_ID = "LIVE"
 CAMERA_DEFAULT_S = 1800.0               # a camera run with no time chosen on the Rules page stops after 30 minutes
@@ -56,7 +56,7 @@ def start_live(source, rules, *, wait_for_go, now=None, launcher=None, limit_s=N
     now = now or datetime.now(timezone.utc)
     run_dir = rc.new_run_dir(SCHEDULE_ID, now)
     config = rc.build_config(run_dir, live_schedule(length_s(source.poses, source.fps), now, limit_s=limit_s), rules, run_spec(source),
-                             model=MODEL, speed=1.0, fps=source.fps)
+                             model=rc.scoring_model(), speed=1.0, fps=source.fps)
     config.wait_for_go = bool(wait_for_go)
     return rc.start_run(config, launcher=launcher)
 
@@ -84,7 +84,7 @@ def start_camera(source, rules, *, now=None, launcher=None, limit_s=None):
     schedule = rs.for_hours(seconds / 3600.0, now=now, tz="America/New_York", schedule_id="CAMERA",
                             description="Camera session").approve()
     spec = {**camera_spec(source), "preview": str(Path(run_dir) / PREVIEW_FILE)}   # the newest drawn picture, for the page
-    config = rc.build_config(run_dir, schedule, rules, spec, model=MODEL, speed=1.0, fps=source.fps,
+    config = rc.build_config(run_dir, schedule, rules, spec, model=rc.scoring_model(), speed=1.0, fps=source.fps,
                             start_when_ready=True)                       # loading the model and the camera is not part of the chosen time
     return rc.start_run(config, launcher=launcher)
 

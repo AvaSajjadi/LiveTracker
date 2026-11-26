@@ -13,10 +13,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from live_tracker.calms21 import FPS, IMAGE_SIZE, KEYPOINTS, TORSO_KEYPOINTS, load_calms21
-from live_tracker.features import compute_features
+from etholive.calms21 import FPS, IMAGE_SIZE, KEYPOINTS, TORSO_KEYPOINTS, load_calms21
+from etholive.features import compute_features
 from live_tracker.investigation_data import extract_sessions
-from live_tracker.quality import SUGGESTED_MIN_SCORE, flag_tracking, interpolate_short_gaps
+from etholive.quality import SUGGESTED_MIN_SCORE, flag_tracking, interpolate_short_gaps
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("feas", ROOT / "scripts" / "investigation_feasibility.py")

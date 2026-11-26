@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import cv2                      # noqa: E402
 import pandas as pd             # noqa: E402
 
-from live_tracker.calms21 import IMAGE_SIZE, KEYPOINTS, MICE   # noqa: E402
+from etholive.calms21 import IMAGE_SIZE, KEYPOINTS, MICE   # noqa: E402
 
 CONFS = (0.25, 0.20, 0.15, 0.10, 0.05)
 HOLDS = (0, 3)

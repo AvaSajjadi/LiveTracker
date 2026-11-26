@@ -15,7 +15,7 @@ import numpy as np
 import pytest
 
 import live_tracker.investigation_events as ev
-from live_tracker.calms21 import FPS, load_calms21
+from etholive.calms21 import FPS, load_calms21
 from live_tracker.investigation_contracts import (CONTRACT_VERSION, EvidencePolicy, ForbiddenEvidence,
                                                   ToolContractViolation, call_tool, episode_id,
                                                   validate_result)

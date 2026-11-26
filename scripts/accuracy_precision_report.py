@@ -33,9 +33,9 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from live_tracker import evaluate as ev  # noqa: E402
+from etholive import evaluate as ev  # noqa: E402
 from live_tracker import live_session as ls  # noqa: E402
-from live_tracker.calms21 import FPS  # noqa: E402
+from etholive.calms21 import FPS  # noqa: E402
 from live_tracker.rules import Rule  # noqa: E402
 
 IGOR_ZIP = Path.home() / "Downloads" / "igor_scores_validation_model_b.zip"

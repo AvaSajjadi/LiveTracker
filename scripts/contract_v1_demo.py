@@ -25,7 +25,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from live_tracker import investigation_tools_v1 as v1  # noqa: E402
-from live_tracker.calms21 import KEYPOINTS, _session_to_long  # noqa: E402
+from etholive.calms21 import KEYPOINTS, _session_to_long  # noqa: E402
 from live_tracker.fake_scores import Segment, build_scores  # noqa: E402
 
 N_FRAMES = 1800

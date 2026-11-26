@@ -77,7 +77,7 @@ def render():
         st.warning("No approved rule yet. Go back to the Rules step and confirm a rule: the agent needs to know what to look for.")
         return
     if not demo.model_available():
-        st.warning("Model B is not on this computer (models/model_b), so the keypoints cannot be scored.")
+        st.warning("No behavior model is on this computer (models/etholive/mouse.pt or models/model_b), so the keypoints cannot be scored.")
         return
     run_dir = st.session_state.get(KEY_RUN)
     if run_dir is None:
@@ -94,7 +94,7 @@ def render_camera(source):
         st.warning("No approved rule yet. Go back to the Rules step and confirm a rule: the agent needs to know what to look for.")
         return
     if not demo.model_available():
-        st.warning("Model B is not on this computer (models/model_b), so the keypoints cannot be scored.")
+        st.warning("No behavior model is on this computer (models/etholive/mouse.pt or models/model_b), so the keypoints cannot be scored.")
         return
     run_dir = st.session_state.get(KEY_RUN)
     if run_dir is not None:

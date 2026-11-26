@@ -68,7 +68,7 @@ from pathlib import Path
 
 from . import investigation_contracts as ic
 from . import investigation_windows as iw
-from .calms21 import FPS
+from etholive.calms21 import FPS
 from .investigation_events import (IMPLEMENTATION, IMPLEMENTATION_VERSION, SourceUnavailable, _method,
                                    coverage_metadata)
 
@@ -90,8 +90,7 @@ assert set(APPROVED_UNCERTAINTY) <= {"none", "bootstrap_sessions"}
 # ---- shared result parts ----
 
 def _code_identity():
-    here = Path(__file__).parent
-    files = {name: hashlib.sha256((here / name).read_bytes()).hexdigest() for name in CODE_FILES}
+    files = {name: hashlib.sha256(iw.code_file(name).read_bytes()).hexdigest() for name in CODE_FILES}
     return hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest(), files
 
 

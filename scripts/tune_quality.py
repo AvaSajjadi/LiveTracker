@@ -15,8 +15,8 @@ import json
 import numpy as np
 import pandas as pd
 
-from live_tracker.calms21 import FPS, load_calms21
-from live_tracker.filters import one_euro_filter
+from etholive.calms21 import FPS, load_calms21
+from etholive.filters import one_euro_filter
 
 TORSO = ("neck", "left_hip", "right_hip")
 JUMP_PX_FRAME = 100.0          # chosen rule, see jump_table()

@@ -124,8 +124,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
 
     from live_tracker import pose_model, run_control as rc, run_schedule as rs, run_sources as rsrc
-    from live_tracker.calms21 import FPS
-    from live_tracker.evaluate import ATTACK_RULE_V1
+    from etholive.calms21 import FPS
+    from etholive.evaluate import ATTACK_RULE_V1
     from live_tracker.rules import Rule
     from live_tracker import screen_map as sm
 
@@ -194,7 +194,7 @@ def main(argv=None):
         schedule = rs.for_hours((a.seconds + START_TIMEOUT_S + 60) / 3600.0, now=now, tz="America/New_York", schedule_id="ACCEPT",
                                 description="Live camera acceptance test").approve()
         run_dir = rc.new_run_dir("ACCEPT", now)
-        config = rc.build_config(run_dir, schedule, [rule], spec, model="models/model_b", speed=1.0, fps=FPS)
+        config = rc.build_config(run_dir, schedule, [rule], spec, model=rc.scoring_model(), speed=1.0, fps=FPS)
         rc.start_run(config)
         t_start, started, status = time.time(), False, None
         while time.time() - t_start < START_TIMEOUT_S:

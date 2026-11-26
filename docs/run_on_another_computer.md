@@ -51,7 +51,7 @@ checksum. It refuses test videos. Then make its keypoints file:
 
 The video format (`mp4v`) does not play in browsers. Prepare and test a browser-friendly copy before the offline demo;
 the page offers conversion when an available converter is detected (Windows built-in support or optional
-`imageio-ffmpeg`). See `docs/demo_recording.md` and the artifact inventory in `docs/demo_readiness.md`.
+`imageio-ffmpeg`). Recording the demo: `latest_demo/README.md`.
 
 ## 6. Start the dashboard
 

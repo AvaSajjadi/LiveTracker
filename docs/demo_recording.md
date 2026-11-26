@@ -52,7 +52,7 @@ That button needs a converter, the optional package `imageio-ffmpeg`, installed 
 2. Close other programs and browser tabs. Turn on Focus assist so no pop-ups appear.
 3. Start the dashboard from the project folder (the last option keeps it closed to other computers):
    ```
-   Set-Location "C:\Users\AnTiC\Downloads\live-tracker\live-tracker"
+   Set-Location "C:\path\to\live-tracker"
    $env:PYTHONPATH = "src"
    & ".\.venv\Scripts\python.exe" -m streamlit run app.py --server.port 8766 --server.address localhost
    ```
@@ -93,9 +93,3 @@ video, raise **Sync** (under the rule text) a little before starting again. If t
 - Check the file size against the Canvas limit.
 - Watch the whole recording once. Check that no private information is on the screen (tabs, notifications).
 - In the text, call it a **simulated live stream from a recording** and give the dataset credit.
-
-## Offline backup and handoff
-
-Use [demo_readiness.md](demo_readiness.md) to inventory local files and prepare an offline rehearsal. This document is
-an instruction sheet, not evidence that a backup recording or slides have been produced. H5 remains incomplete until
-an approved held-out run is completed by the team.

@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .calms21 import FPS, IMAGE_SIZE, KEYPOINTS, MICE
+from etholive.calms21 import FPS, IMAGE_SIZE, KEYPOINTS, MICE
 
 ROOT = Path(__file__).resolve().parents[2]
 UPLOADS_ENV = "LIVE_TRACKER_UPLOADS_DIR"

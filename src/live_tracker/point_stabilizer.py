@@ -18,8 +18,8 @@ import time
 import numpy as np
 import pandas as pd
 
-from .calms21 import IMAGE_SIZE
-from .filters import OneEuroFilter
+from etholive.calms21 import IMAGE_SIZE
+from etholive.filters import OneEuroFilter
 
 DEFAULTS = {"alpha": 0.2, "min_cutoff": 0.6, "beta": 0.04, "d_cutoff": 1.0, "sigma_px": 0.01 * IMAGE_SIZE[1], "flow": True,
             "max_gap_s": 0.5, "max_flow_error": 12.0}

@@ -1,6 +1,6 @@
 import numpy as np
 from live_tracker.motion import clean_trajectory, kinematics, pair_features, movement_bouts
-from live_tracker.events import threshold_events
+from etholive.events import threshold_events
 
 
 def test_constant_velocity():
